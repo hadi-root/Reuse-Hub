@@ -1,0 +1,1 @@
+{"name":"reusehub","version":"1.0.0","description":"ReUseHub: Don't waste it. Pass it on.","scripts":{"start":"node server.js","seed":"node server.js seed"},"engines":{"node":">=22.13"}}

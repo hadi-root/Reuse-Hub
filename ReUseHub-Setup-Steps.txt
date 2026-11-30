@@ -1,0 +1,411 @@
+REUSEHUB - HOW TO RUN IT ON YOUR OWN COMPUTER
+==============================================
+
+If something does not match what is written here, message me with the step
+number, what you expected, and what you saw (a screenshot or the exact error
+text helps most).
+
+
+PART 1: GET READY
+-----------------
+
+Step 1. Download and unzip reusehub.zip (for example into Desktop or
+        Documents). You should get a folder named "reusehub" that contains
+        server.js, package.json and a folder called "public".
+
+Step 2. Check your Node version.
+        Open a terminal.
+          Windows: press the Windows key, type  cmd  and press Enter.
+        Then run:
+
+            node -v
+
+        You need v22.13 or higher, for example v22.14.0.
+        If the number is lower, install the current LTS version from
+        nodejs.org, close the terminal, open a new one, and check again.
+
+
+PART 2: START THE SITE
+----------------------
+
+Step 3. Go into the project folder in the terminal. Change the path to where
+        you unzipped it:
+
+            cd Desktop\reusehub
+
+        Tip: open the folder in File Explorer, click the address bar, type
+        cmd and press Enter. A terminal opens already inside the folder.
+
+Step 4. Create your admin account (do this once only).
+        Choose your own email and a password of at least 8 characters:
+
+            node server.js make-admin you@example.com "your-password-here" "Your Name"
+
+        You should see:  Admin account ready: you@example.com
+
+Step 5. OPTIONAL: add 34 example listings so the marketplace is not empty:
+
+            node server.js seed
+
+        You should see:  Added 34 sample listings
+        Run this only once, otherwise you will get duplicates.
+
+Step 6. Start the server:
+
+            node server.js
+
+        You should see:  ReUseHub running at http://localhost:3000
+        A line saying SQLite is "experimental" is normal.
+        LEAVE THIS TERMINAL WINDOW OPEN. If you close it, the site stops.
+
+
+PART 3: TEST EVERYTHING
+-----------------------
+
+Open these addresses in your browser:
+
+    http://localhost:3000          the public site (logo splash plays first)
+    http://localhost:3000/admin/   the admin console
+
+Then try the full flow:
+
+Step 7.  Create a seller.
+         On the public site choose "Seller", click "New here? Create an
+         account", and enter a name, email and password (8+ characters).
+
+Step 8.  List an item.
+         Go to Donate, fill in the form, add a photo if you like, and
+         publish. The item should appear on Explore.
+
+Step 9.  Log out using the button at the bottom of the page.
+
+Step 10. Create a buyer.
+         Choose "Buyer" and create an account with a different email.
+         Open your item from Explore. Also try Smart Match (type something
+         like "science books").
+
+Step 11. Request the item.
+         Send a request. It appears on the buyer's "My requests" page as
+         Pending.
+
+Step 12. Log out, then log in as the seller again.
+         Open "My listings", accept the request, then click
+         "Mark completed" (pretend the item was collected).
+
+Step 13. Check the impact.
+         Open Impact. The numbers, the category chart and the top donors
+         list should update.
+
+Step 14. Test moderation.
+         As the buyer, open any item and use "Report listing".
+         Then open http://localhost:3000/admin/, log in with your admin
+         email and password, and remove or dismiss the report.
+         In Admin you can also hide listings, add collection centres and
+         remove accounts.
+
+
+PART 4: EVERYDAY USE
+--------------------
+
+Stop the server
+    Click the terminal window and press Ctrl + C.
+
+Start it again later
+    Open a terminal in the project folder and run:  node server.js
+    Your accounts and listings are still there.
+
+Let other people on the same Wi-Fi try it
+    On Windows run  ipconfig  and look for "IPv4 Address", for example
+    192.168.1.5. They open  http://192.168.1.5:3000
+    If it does not load, your firewall may be blocking it.
+    It only works while your server is running.
+
+Back up your data
+    Copy the "data" folder (it contains reusehub.db) somewhere safe.
+
+Start completely fresh
+    Stop the server, delete the "data" folder, then repeat steps 4 to 6.
+
+Use a different port (Windows)
+    set PORT=8080
+    node server.js
+    Then open http://localhost:8080
+
+
+IF SOMETHING GOES WRONG
+-----------------------
+
+'node' is not recognized
+    Node is not installed, or the terminal needs to be closed and reopened.
+
+Errors mentioning node:sqlite, or a syntax error
+    Your Node is too old. Install v22.13 or newer.
+
+"Cannot find module", or the file is not found
+    You are in the wrong folder. Run  dir  (Windows) or  ls  (Mac/Linux) and
+    make sure server.js is listed.
+
+"address already in use"
+    Another copy is already running. Close the old terminal, or use a
+    different port (see above).
+
+Page loads but looks plain or broken
+    Press Ctrl + Shift + R to force a fresh reload.
+
+You forgot the admin password
+    Run step 4 again with the same email and a new password.
+
+Login says "This is a seller account"
+    Choose the matching tab (Buyer or Seller) above the login form.
+
+
+DEFAULT ADDRESSES
+-----------------
+
+    Public site:  http://localhost:3000
+    Admin:        http://localhost:3000/admin/
+
+Passwords are stored securely (hashed) on the server. Public pages never show
+email addresses, home addresses or phone numbers, only first names.
+
+
+NEW FEATURES (this version)
+---------------------------
+- Show/Hide password button on the login pages.
+- Private nicknames: people sign up with email + password only. Everyone is shown
+  as a nickname like "Green Otter 42". Real names are never asked for or shown.
+  If you used an older version, existing accounts are given nicknames automatically.
+- Quality check (seller): the Donate form has a 5-point checklist. "Clean" and
+  "Safe to use" are required. Buyers see the score (for example "Checked 4/5").
+- Item tracker (menu: Track): every item gets a code like RH-3FA91C. Enter a
+  code to see its journey (Listed, Requested, Accepted, Completed). Your own
+  items/requests show full timelines.
+- Coins (menu: Coins): both the seller and the buyer earn 10 coins when a reuse
+  is completed. Limits: 3 rewarded reuses per day, and repeat exchanges between
+  the same two accounts within a week earn coins once.
+- Gift cards: users press Redeem on a reward. In /admin/ you will see the
+  request under "Gift card requests". Buy or issue the gift card yourself, paste
+  its code, and press Deliver. The user sees the code on their Coins page.
+  Press Refund to give the coins back. Add or remove rewards (brand, title,
+  coin cost) under "Rewards catalogue".
+  NOTE: ReUseHub does not connect to any shopping site. You (the organiser)
+  must supply the gift cards, for example from a sponsor.
+
+TO TEST THE NEW FEATURES
+- Seller: Donate > tick the quality boxes > publish. Copy the RH- code.
+- Anyone: Track > paste the code.
+- Buyer: request, seller accepts, either completes > both get 10 coins.
+- Coins page: Redeem needs enough coins (starter rewards cost 150, 350 and 650).
+  To demo quickly, lower a reward's cost in Admin by adding a reward costing 10.
+
+
+UPDATE 2: PHONE NUMBER, SEPARATE TABS, REVIEWS, BETTER TRACKER
+--------------------------------------------------------------
+(No new setup steps. Stop the server with Ctrl + C, unzip the new version, copy your old
+"data" folder into it if you want to keep accounts, and run  node server.js  again.
+The database upgrades itself.)
+
+- Profile tab (buyer and seller): add an optional phone number. It is private.
+  Tick "Share my number with my pickup partner" if you want the other person to see it.
+  They see it only while an accepted request between you is open. It is hidden once the
+  exchange is completed or cancelled. Admins see only the last 2 digits.
+- Separate tabs: each account has its own tab set and a "Buyer account" or "Seller account"
+  badge. Buyers: Home, Explore, My requests, Track, Reviews, Coins, Impact, Profile.
+  Sellers: Home, Explore, Donate, My listings, Track, Reviews, Coins, Impact, Profile.
+  The Dashboard has two tabs: your requests/listings, and Achievements & alerts.
+  The login screen is unchanged.
+- Reviews tab: after an exchange is completed, the buyer rates the item (1 to 5 stars), says
+  whether it matched the listing, and can add a short comment. Reviews appear on the item
+  page with the average rating and a donor rating. Sellers see reviews of their items.
+- Track tab: each item or request shows a progress bar (Listed > Requested > Accepted >
+  Collected > Reviewed), a "next step" hint, a history, and In progress / Finished filters.
+
+TO TEST
+1. Seller: Profile > enter a phone number > tick share > Save.
+2. Buyer: request the seller's item. Seller accepts. The buyer now sees the seller's number
+   under My requests, and the seller sees the buyer's number only if the buyer ticked share.
+3. Complete the exchange. Both numbers disappear. Buyer: Reviews tab > rate the item.
+4. Open the item page to see the rating, then the Track tab to see the full progress bar.
+
+
+UPDATE 3: ITEM PICTURES, FRESH START, AI PHOTO CHECK, STRONGER SECURITY
+-----------------------------------------------------------------------
+
+A. ITEM PICTURES
+   Every common item now has a drawn picture (books, backpack, football, bicycle, lamp, chair,
+   jacket, shoes, and about 30 more), and each category has a fallback picture. They are
+   illustrations, not photos. When a seller uploads a real photo, the photo is shown instead.
+   The pictures live in public/img/items/ and need no setup.
+
+B. DELETE ALL USERS (FRESH START)
+   Do this once, then create your own accounts.
+   1. Stop the server (Ctrl + C).
+   2. Optional safety copy:        node server.js backup
+   3. Delete all buyers and sellers (and all their listings, requests, reviews and coins):
+                                   node server.js reset-users --yes
+      The admin account is kept. To delete the admin too:
+                                   node server.js reset-all --yes
+      then create an admin again:  node server.js make-admin you@example.com "password" "Name"
+   4. Start:                       node server.js
+   5. Create your own buyer and seller accounts on the login screen.
+   Optional: node server.js seed   adds the 34 example listings (with pictures) again.
+   (Without --yes the command only shows a warning and deletes nothing.)
+   EASIEST WAY: unzip this version into a NEW folder and do not copy the old "data" folder.
+   A new folder starts completely empty.
+
+C. AI PHOTO CHECK (optional)
+   Without setup, the Donate form still checks every photo for size, darkness, glare and blur.
+   For the AI check, which looks at the photo and judges whether it shows a clean, safe, usable
+   item that matches the title, you need an OpenRouter API key (openrouter.ai/keys; each check
+   costs a small amount, and the photo is sent through OpenRouter to an AI model provider for analysis). Then start the server like this:
+     Windows (Command Prompt):   set OPENROUTER_API_KEY=your-key-here
+                                 node server.js
+     Windows (PowerShell):       $env:OPENROUTER_API_KEY="your-key-here"
+                                 node server.js
+     Mac/Linux:                  OPENROUTER_API_KEY=your-key-here node server.js
+   What sellers see: a "Photo check" box under the photo with a verdict. Photos the AI marks as a
+   problem (item not visible, broken, unsafe) are held and only appear after an admin approves them
+   in /admin/. Buyers see a "AI ✓" badge on checked listings. If the AI is unreachable, listings
+   are still published. Limit: 30 AI checks per seller per day.
+   Please tell sellers that their photo is analysed by an AI service.
+
+D. SECURITY (buyer, seller and admin data)
+   - Emails, phone numbers and gift card codes are encrypted in the database (AES-256-GCM).
+     Passwords are hashed. A key file is created automatically at data/secret.key.
+     KEEP THAT FILE SAFE AND BACKED UP: without it the encrypted data cannot be read.
+     (On a host, you can set the DATA_KEY setting to 64 hex characters instead.)
+   - Accounts lock for 15 minutes after 5 wrong passwords. Very common passwords are refused.
+   - Admin logins expire after 8 hours. Admin actions are recorded in an Activity log in /admin/.
+   - Users can delete their own account and data from the Profile tab.
+   - Command: node server.js backup   makes a private copy of the database in data/backups/.
+
+
+UPDATE 4: LOGO ANIMATION FIX AND LOGIN TROUBLESHOOTING
+------------------------------------------------------
+FIXED: the logo splash showed the bar, text and logo side by side. Two CSS class names clashed
+       (the splash and the review star picker). The Reviews page forms were also affected.
+CHANGED: if the browser refuses the sign-in cookie, the login page now says so in plain words.
+         The server terminal now prints why a login failed, for example:
+           [login] failed: no account with that email for a***@gmail.com
+           [login] failed: wrong password for a***@gmail.com
+           [login] wrong account type chosen: account is seller but buyer was selected
+           [login] locked: a***@gmail.com   (5 wrong passwords: wait 15 minutes)
+           [blocked] cross-site request ...  (open the site at the address the server printed)
+
+IF YOU CANNOT LOG IN, CHECK THESE IN ORDER
+ 1. Open http://localhost:3000 in Chrome or Edge, not the VS Code preview panel.
+    Preview panels can refuse sign-in cookies.
+ 2. Look at the terminal where "node server.js" is running. Read the [login] line above.
+ 3. Choose the right tab (Buyer or Seller) above the form. Admins use http://localhost:3000/admin/
+ 4. After 5 wrong passwords an account locks for 15 minutes. Wait, or restart the server.
+ 5. Passwords must be 8+ characters and not a very common one (like 12345678 or password1).
+ 6. KEEP data/secret.key WITH data/reusehub.db. If you copy or delete only one of them,
+    existing accounts can no longer log in. Safe fix: stop the server, delete the whole "data"
+    folder, then run  node server.js make-admin ...  and create the accounts again.
+ 7. Hard refresh the page with Ctrl + Shift + R after updating files.
+
+
+UPDATE 5: DELIVERY DATE, AI SWITCH, NEW HEADER, ABOUT / SAFETY / PRIVACY
+------------------------------------------------------------------------
+1. DELIVERY DATE (buyer interface)
+   - When a seller accepts a request, a "Delivery date" box appears (default: 2 days ahead). The seller picks a
+     date from today up to 60 days ahead, then presses Accept.
+   - The buyer sees it under Dashboard > My requests ("Expected delivery: Sun, Dec 6, 2026 (in 8 days)"),
+     on the Track page, and in a notification. Before acceptance the buyer sees "the donor sets it when they accept".
+   - The seller can change the date later with "Change date". The buyer is notified.
+
+2. TURN ON THE AI QUALITY CHECK (one time)
+   The AI needs an OpenRouter API key (openrouter.ai/keys). I cannot supply a key for you.
+   Option A (easiest): stop the server, then run
+        node server.js ai-key YOUR_KEY_HERE
+      Start the server again. The terminal prints:  AI quality check: ON
+      (To turn it off again:  node server.js ai-key --remove)
+   Option B: copy ".env.example" to ".env", paste the key after OPENROUTER_API_KEY=, and start the server.
+   Check it: log in at /admin/ - the top of the dashboard shows "AI quality check: ON" and a
+   "Test connection" button that confirms the key works.
+   After this, every listing's photo is checked automatically when the seller picks it and again when they
+   publish. Listings with a problem are held for a moderator. Each check costs a small amount.
+   The key is saved in data/ai.key (private file) or .env. Never share or upload either file.
+
+3. HEADER LAYOUT
+   Logo at the far left; About / Safety / Privacy, account badge, coins and Menu at the far right.
+   Same on the admin page. On phones, About / Safety / Privacy are inside the Menu and the footer.
+
+4. ABOUT, SAFETY, PRIVACY
+   Click About, Safety or Privacy (header, menu or footer) to open a pop-up with tabs. Esc, the X button or
+   a click outside closes it. To show a contact email in them, set CONTACT_EMAIL in .env.
+   Please read the Privacy text and make sure it matches how you run the site.
+
+
+UPDATE 6: THE AI NOW USES OPENROUTER (this replaces the earlier Anthropic instructions)
+--------------------------------------------------------------------------------------
+1. Create an account at https://openrouter.ai, add some credits (https://openrouter.ai/credits) and create a key at
+   https://openrouter.ai/keys. The key starts with  sk-or-
+2. Stop the server, then run once:
+        node server.js ai-key YOUR_OPENROUTER_KEY
+   (or copy ".env.example" to ".env" and paste the key after OPENROUTER_API_KEY=)
+   To turn it off:  node server.js ai-key --remove
+3. Start the server. The terminal prints:
+        AI quality check: ON (OpenRouter, model chosen automatically; key from data/ai.key, ends ...ab12)
+        AI connection test: OK. The AI service answered using model google/gemini-2.5-flash.
+   /admin/ shows the same status with a "Test connection" button.
+4. MODEL: by default the server asks OpenRouter for its list of vision-capable models, uses a well-known cheap one,
+   and falls back to others if that one is down. To choose yourself, set AI_MODEL in ".env", for example
+        AI_MODEL=google/gemini-2.5-flash
+   (browse https://openrouter.ai/models and pick one that accepts image input). Cost depends on the model.
+5. Old Anthropic keys (sk-ant-...) do not work any more. They are ignored with a message.
+6. Privacy: the listing photo, title and category go to OpenRouter and on to the model provider you or the server chose.
+   The About/Privacy pop-up says so. Tell your users.
+
+IF THE TERMINAL SAYS "THE AI CHECK IS UNAVAILABLE", READ THE REASON IT PRINTS:
+  "OpenRouter rejected the key (401)"       Wrong, cut-off or deleted key. Create a new key and run ai-key again.
+  "account has no credits (402)"            Add credits at openrouter.ai/credits. (Free models need no credits but are rate limited.)
+  "refused the request (403)"               Key disabled, spend limit reached, or the photo was blocked by moderation.
+  "No AI model was available (404)"         Set AI_MODEL to a vision model listed at openrouter.ai/models.
+  "Rate limit reached (429)"                Wait a minute, or add credits. Free models are limited.
+  "provider is down or busy (502/503)"      The model's host is having problems. The server already tries other models;
+                                            try again later or set a different AI_MODEL.
+  "Could not reach OpenRouter"              No internet, or a firewall/proxy blocks openrouter.ai. Try another network.
+WRONG KEY BEING USED? An environment setting called OPENROUTER_API_KEY wins over .env and data/ai.key. The start-up
+line shows which source is used and the last 4 characters of the key.
+Each start-up test costs a tiny amount. To skip it set AI_STARTUP_TEST=0 in .env.
+
+
+UPDATE 7: OPEN THE SITE ON A PHONE OR ANOTHER COMPUTER
+------------------------------------------------------
+The site runs on YOUR computer, so "localhost" only works on that computer. Pick one of these:
+
+OPTION A (easiest): SAME WI-FI
+ 1. Start the server:  node server.js
+    The terminal now prints your address, for example:
+        Phone or another computer on the same Wi-Fi:  http://192.168.1.5:3000
+ 2. On the phone or other computer, connect to the SAME Wi-Fi as your computer, open the browser and type
+    that exact address (with http:// and the :3000 at the end).
+ 3. Windows may ask "Allow Node.js to communicate on this network?" Choose "Private networks" and Allow.
+    If you missed it: Windows Security > Firewall > Allow an app > tick Node.js for Private.
+ 4. If the address was not printed: on Windows run  ipconfig  and use the "IPv4 Address" of your Wi-Fi.
+ 5. Keep the computer on, the terminal open, and the server running.
+ Not working?
+   - School or office Wi-Fi often blocks devices from talking to each other. Use your phone's hotspot: connect
+     the computer to the phone's hotspot, then open the printed address on the phone.
+   - Make sure both devices are on the same network (not guest Wi-Fi vs main Wi-Fi, not mobile data).
+   - Type http:// not https:// .
+ Note: on Wi-Fi the page is not encrypted (plain http). That is fine for a demo; do not reuse an important password.
+
+OPTION B: FROM ANYWHERE (temporary link)
+ This gives a public https link that works on any network while your computer and server are running.
+   - Cloudflare quick tunnel (no account needed): install "cloudflared", then in a second terminal run
+         cloudflared tunnel --url http://localhost:3000
+     Open the https://....trycloudflare.com link it prints.
+   - VS Code: open the Ports panel, Forward a Port 3000, set Port Visibility to Public, and share the link.
+   - ngrok:  ngrok http 3000  (needs a free ngrok account).
+ Anyone with the link can open the site, including /admin/. Use a strong admin password and close the tunnel when
+ you are done. The AI quality check, login and cookies work the same through the link.
+
+OPTION C: PERMANENT (no computer needed)
+ Host it on a service such as Render or Railway. See DEPLOY.md.
+
+KEEP IT PRIVATE TO YOUR OWN COMPUTER
+ To stop other devices from reaching the server, start it with the HOST setting:
+   Windows (Command Prompt):  set HOST=127.0.0.1   then   node server.js
+   Mac/Linux:                 HOST=127.0.0.1 node server.js
